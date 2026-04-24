@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #1B2F4A;
+    --gold: #C9952A;
+    --gold-light: #E8B84B;
+    --cream: #F7F3EE;
+    --cream2: #EDE8E0;
+    --mist: #D4CFC6;
+    --ink: #1A1A1A;
+    --ink2: #3A3A3A;
+    --slate: #6B7280;
+    --accent: #2D7DD2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    background: linear-gradient(to bottom, rgba(13,27,42,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--mist);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--mist);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-geo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .stat-float {
+    position: absolute;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,149,42,0.25);
+    padding: 1.2rem 1.5rem;
+    backdrop-filter: blur(10px);
+    z-index: 3;
+  }
+  .stat-float .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+  .stat-float .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--mist);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+  .stat-1 { top: 25%; right: 15%; }
+  .stat-2 { top: 55%; right: 28%; }
+  .stat-3 { bottom: 20%; right: 10%; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 2;
+  }
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 64px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Section shared */
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+  }
+
+  /* About */
+  .about {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 8rem 4rem;
+  }
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about .section-label { color: var(--gold); }
+  .about .section-title { color: var(--navy); }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink2);
+    margin-top: 2rem;
+  }
+  .about-text p + p { margin-top: 1.25rem; }
+
+  .about-right {
+    padding-top: 1rem;
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    margin-bottom: 2.5rem;
+    background: var(--cream2);
+    border: 1.5px solid var(--cream2);
+  }
+  .fact-cell {
+    background: white;
+    padding: 1.5rem;
+  }
+  .fact-cell .fc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: block;
+    line-height: 1;
+  }
+  .fact-cell .fc-gold { color: var(--gold); }
+  .fact-cell .fc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--slate);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  .lang-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .lang-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lang-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--ink2);
+    width: 90px;
+    text-transform: uppercase;
+  }
+  .lang-bar-bg {
+    flex: 1;
+    height: 3px;
+    background: var(--cream2);
+  }
+  .lang-bar-fill {
+    height: 100%;
+    background: var(--navy);
+    transition: width 1s ease;
+  }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate);
+    width: 60px;
+    text-align: right;
+  }
+
+  /* Programmes */
+  .programmes {
+    background: var(--navy2);
+    padding: 7rem 4rem;
+  }
+  .programmes-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .programmes-header {
+    margin-bottom: 4rem;
+  }
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(255,255,255,0.06);
+  }
+  .prog-card {
+    background: var(--navy2);
+    padding: 2.5rem 2rem;
+    position: relative;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .prog-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,149,42,0.04);
+  }
+  .prog-inst {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .prog-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .prog-desc {
+    font-size: 0.88rem;
+    color: var(--mist);
+    line-height: 1.7;
+  }
+  .prog-badge {
+    margin-top: 1.5rem;
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(201,149,42,0.3);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  /* Experience */
+  .experience {
+    background: var(--cream);
+    padding: 8rem 4rem;
+    color: var(--ink);
+  }
+  .experience-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .experience .section-label { color: var(--gold); }
+  .experience .section-title { color: var(--navy); }
+  .exp-header { margin-bottom: 4rem; }
+
+  .exp-timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1.5px solid var(--cream2);
+  }
+  .exp-item {
+    position: relative;
+    padding: 0 0 3.5rem 3rem;
+  }
+  .exp-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 0.35rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--gold);
+    background: var(--cream);
+    border-radius: 50%;
+  }
+  .exp-dot.current {
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,149,42,0.15);
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: var(--ink2);
+    line-height: 1.7;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .exp-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .exp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    background: var(--cream2);
+    padding: 0.25rem 0.6rem;
+    text-transform: uppercase;
+  }
+
+  /* Skills */
+  .skills {
+    background: var(--navy);
+    padding: 7rem 4rem;
+  }
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .skills-header { margin-bottom: 4rem; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(255,255,255,0.05);
+  }
+  .skill-block {
+    background: var(--navy);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .skill-block:hover { background: var(--navy2); }
+  .skill-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .skill-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--mist);
+    background: rgba(255,255,255,0.05);
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* World stage */
+  .world {
+    background: var(--cream);
+    padding: 8rem 4rem;
+    color: var(--ink);
+  }
+  .world-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .world .section-label { color: var(--gold); }
+  .world .section-title { color: var(--navy); }
+  .world-text {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink2);
+    margin-top: 1.5rem;
+  }
+  .flag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .flag-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--cream2);
+    transition: border-color 0.3s;
+  }
+  .flag-row:hover { border-color: var(--gold); }
+  .flag-row .fr-flag { font-size: 1.5rem; }
+  .flag-row .fr-info { display: flex; flex-direction: column; }
+  .flag-row .fr-place {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .flag-row .fr-context {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+  }
+  .world-map-placeholder {
+    background: var(--navy);
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-dots {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--navy);
+    padding: 8rem 4rem;
+    text-align: center;
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--mist);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--mist);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.2rem;
+    transition: color 0.3s, border-color 0.3s;
+    cursor: none;
+  }
+  .contact-link:hover { color: var(--gold-light); border-color: var(--gold); }
+
+  .footer-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SVG geo background */
+  .geo-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.08;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 8rem 1.5rem 4rem; }
+    .about-inner, .world-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .prog-grid, .skills-grid { grid-template-columns: 1fr; }
+    .about, .experience, .programmes, .skills, .world, .contact { padding: 5rem 1.5rem; }
+    .fact-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="dot"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-logo">George Varughese</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#programmes">Global</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="geo-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#C9952A" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#grid)"/>
+    <circle cx="600" cy="300" r="220" fill="none" stroke="#C9952A" stroke-width="0.8"/>
+    <circle cx="600" cy="300" r="160" fill="none" stroke="#C9952A" stroke-width="0.4"/>
+    <circle cx="600" cy="300" r="100" fill="none" stroke="#C9952A" stroke-width="0.4"/>
+    <line x1="600" y1="80" x2="600" y2="520" stroke="#C9952A" stroke-width="0.4"/>
+    <line x1="380" y1="300" x2="820" y2="300" stroke="#C9952A" stroke-width="0.4"/>
+  </svg>
+
+  <div class="hero-left">
+    <div class="hero-tag">IT Systems Engineer · Dubai, UAE</div>
+    <h1 class="hero-name">George<br><em>Varughese</em></h1>
+    <p class="hero-role">
+      Computer Engineering Graduate · AWS Certified<br>
+      McKinsey · Oxford · Harvard HPAIR
+    </p>
+    <p class="hero-desc">
+      Building mission-critical infrastructure across UAE government and enterprise environments. 
+      A globally recognised profile combining technical depth with world-class academic selection.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-float stat-1 fade-up">
+      <span class="num">7×</span>
+      <span class="label">Error reduction<br>achieved in 6 weeks</span>
+    </div>
+    <div class="stat-float stat-2 fade-up">
+      <span class="num">500+</span>
+      <span class="label">Live records<br>under management</span>
+    </div>
+    <div class="stat-float stat-3 fade-up">
+      <span class="num">3</span>
+      <span class="label">World-class<br>global programmes</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">About</div>
+      <h2 class="section-title">Engineer.<br>Analyst.<br>Global Thinker.</h2>
+      <div class="about-text">
+        <p>I'm a Computer Engineering graduate (IIIT Kottayam, Nov 2025) who's spent the last two years building and fixing real systems under real pressure — for government clients in the UAE and Saudi Arabia, for a MIT-founded AI startup in San Francisco, and in professional contact with European partner organisations.</p>
+        <p>What sets me apart isn't just the technical track record. It's the combination: operational discipline forged in mission-critical environments, alongside a profile selected by McKinsey, the University of Oxford, and Harvard — each programme globally competitive, each demanding a distinct kind of thinking.</p>
+        <p>I'm based in Dubai, fully mobile, and always looking for environments where the stakes matter.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="fact-grid">
+        <div class="fact-cell">
+          <span class="fc-num">3.0</span>
+          <span class="fc-label">Final GPA · IIIT Kottayam</span>
+        </div>
+        <div class="fact-cell">
+          <span class="fc-num fc-gold">Nov '25</span>
+          <span class="fc-label">Graduation · CS Engineering</span>
+        </div>
+        <div class="fact-cell">
+          <span class="fc-num">3</span>
+          <span class="fc-label">Countries worked across</span>
+        </div>
+        <div class="fact-cell">
+          <span class="fc-num fc-gold">0</span>
+          <span class="fc-label">Downtime during remediation</span>
+        </div>
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <div class="section-label" style="font-size: 0.68rem; color: var(--slate);">Languages</div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill" style="width: 100%"></div></div>
+          <span class="lang-level">Fluent</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Malayalam</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill" style="width: 100%"></div></div>
+          <span class="lang-level">Native</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Hindi</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill" style="width: 80%"></div></div>
+          <span class="lang-level">Proficient</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Arabic</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill" style="width: 25%"></div></div>
+          <span class="lang-level">Basic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="programmes" id="programmes">
+  <div class="programmes-inner">
+    <div class="programmes-header fade-up">
+      <div class="section-label">Global Recognition</div>
+      <h2 class="section-title">Selected by the world's<br>most competitive programmes.</h2>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card fade-up">
+        <div class="prog-inst">McKinsey & Company</div>
+        <div class="prog-name">Forward Programme</div>
+        <div class="prog-desc">Globally selective programme training the next generation of leaders in analytical problem-solving, strategic decision frameworks, and operational excellence.</div>
+        <div class="prog-badge">Leadership & Strategy</div>
+      </div>
+      <div class="prog-card fade-up">
+        <div class="prog-inst">University of Oxford</div>
+        <div class="prog-name">ML Summer School · OxML 2025</div>
+        <div class="prog-desc">Intensive academic programme at the University of Oxford covering Generative AI and Machine Learning. Highly selective from a global applicant pool of researchers and engineers.</div>
+        <div class="prog-badge">AI · Machine Learning</div>
+      </div>
+      <div class="prog-card fade-up">
+        <div class="prog-inst">Harvard College</div>
+        <div class="prog-name">HPAIR Delegate Programme</div>
+        <div class="prog-desc">Harvard College Project for Asian and International Relations — selected from thousands of applicants globally for leadership potential and intellectual distinction.</div>
+        <div class="prog-badge">Global Leadership</div>
+      </div>
+      <div class="prog-card fade-up">
+        <div class="prog-inst">Amazon Web Services</div>
+        <div class="prog-name">Cloud Practitioner · Certified</div>
+        <div class="prog-desc">Certified in cloud infrastructure fundamentals, AWS networking, IAM, EC2/VPC, and cloud services architecture. Practitioner-level credential.</div>
+        <div class="prog-badge">Cloud · Infrastructure</div>
+      </div>
+      <div class="prog-card fade-up">
+        <div class="prog-inst">Meta</div>
+        <div class="prog-name">Developer Certification</div>
+        <div class="prog-desc">Professional-grade software engineering and development standards certification from Meta. Covers full-stack fundamentals and industry best practices.</div>
+        <div class="prog-badge">Software Engineering</div>
+      </div>
+      <div class="prog-card fade-up" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:200px;">
+        <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.4rem; color:var(--gold-light); line-height:1.6;">"Selected from thousands.<br>Every time."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="experience-inner">
+    <div class="exp-header fade-up">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Built under<br>operational pressure.</h2>
+    </div>
+    <div class="exp-timeline">
+
+      <div class="exp-item fade-up">
+        <div class="exp-dot current"></div>
+        <div class="exp-date">May 2025 – Present</div>
+        <div class="exp-title">IT Systems & Infrastructure Engineer</div>
+        <div class="exp-company">Reach Group · Dubai, UAE</div>
+        <ul class="exp-bullets">
+          <li>Primary technical contact for government-sector clients across the UAE — hardware, software, network, and API integration support</li>
+          <li>Manages SQL-backed data pipelines and server integrations for 500+ active records in live production environments</li>
+          <li>Proactive monitoring, preventive maintenance, firmware updates, and security configuration across distributed client sites</li>
+          <li>Produces audit-ready documentation: SOPs, incident reports, architecture diagrams, and handover materials</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">UAE Government</span>
+          <span class="exp-tag">SQL Databases</span>
+          <span class="exp-tag">API Integration</span>
+          <span class="exp-tag">Network Admin</span>
+          <span class="exp-tag">Documentation</span>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-dot current"></div>
+        <div class="exp-date">Oct 2025 – Present</div>
+        <div class="exp-title">IT Systems Support Engineer — Sole Technical Lead</div>
+        <div class="exp-company">Emdad Human Resources Company (KSA Government, Outsourced) · Remote from UAE</div>
+        <ul class="exp-bullets">
+          <li>Deployed as sole technical lead to remediate a live government system failure — no documentation, no handover, active production use</li>
+          <li>Identified 3 distinct error categories in the ingestion pipeline; rebuilt validation and processing logic from scratch</li>
+          <li>Reduced data error rate from 15% → under 2% (7× improvement) in 6 weeks with zero downtime throughout</li>
+          <li>Produced comprehensive RCA, incident reports, SOPs, and handover documentation for the Saudi IT team</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">KSA Government</span>
+          <span class="exp-tag">Root-Cause Analysis</span>
+          <span class="exp-tag">Zero Downtime</span>
+          <span class="exp-tag">Data Integrity</span>
+          <span class="exp-tag">Remote Leadership</span>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-dot"></div>
+        <div class="exp-date">Aug 2023 – Jun 2024</div>
+        <div class="exp-title">Technical Support Developer</div>
+        <div class="exp-company">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+        <ul class="exp-bullets">
+          <li>Worked within a US-culture technology company with MIT founding heritage — high-ownership, innovation-first environment</li>
+          <li>Supported an iOS application integrating ARKit hardware sensors and Firebase cloud backend across international client deployments</li>
+          <li>Built production Graph RAG systems from first principles — no existing codebase, no documentation, full autonomy</li>
+          <li>Coordinated with clients across UAE, Sweden, and the USA; exposure to European partner operations including German-linked work</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">MIT Startup</span>
+          <span class="exp-tag">Graph RAG</span>
+          <span class="exp-tag">Firebase</span>
+          <span class="exp-tag">ARKit</span>
+          <span class="exp-tag">US Work Culture</span>
+          <span class="exp-tag">Europe Exposure</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="skills-inner">
+    <div class="skills-header fade-up">
+      <div class="section-label">Technical Stack</div>
+      <h2 class="section-title">What I actually<br>know how to use.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block fade-up">
+        <div class="skill-icon">⬡</div>
+        <div class="skill-title">Networking</div>
+        <div class="skill-tags">
+          <span class="skill-tag">TCP/IP</span><span class="skill-tag">DNS</span><span class="skill-tag">DHCP</span>
+          <span class="skill-tag">VPN</span><span class="skill-tag">LAN/WAN</span><span class="skill-tag">Cisco</span>
+          <span class="skill-tag">Routing & Switching</span>
+        </div>
+      </div>
+      <div class="skill-block fade-up">
+        <div class="skill-icon">◈</div>
+        <div class="skill-title">Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Firewall</span><span class="skill-tag">NGFW</span><span class="skill-tag">ACLs</span>
+          <span class="skill-tag">VPN Tunnels</span><span class="skill-tag">CIA Triad</span>
+          <span class="skill-tag">EDR/SIEM</span>
+        </div>
+      </div>
+      <div class="skill-block fade-up">
+        <div class="skill-icon">◻</div>
+        <div class="skill-title">Cloud & Virtualisation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS EC2/VPC</span><span class="skill-tag">IAM</span>
+          <span class="skill-tag">VMware ESXi</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">Firebase</span>
+        </div>
+      </div>
+      <div class="skill-block fade-up">
+        <div class="skill-icon">▣</div>
+        <div class="skill-title">Servers & OS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows Server</span><span class="skill-tag">Ubuntu</span>
+          <span class="skill-tag">CentOS</span><span class="skill-tag">Bash</span>
+          <span class="skill-tag">Active Directory</span><span class="skill-tag">GPO</span>
+        </div>
+      </div>
+      <div class="skill-block fade-up">
+        <div class="skill-icon">◇</div>
+        <div class="skill-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MSSQL</span><span class="skill-tag">SQLite</span>
+          <span class="skill-tag">Schema Design</span><span class="skill-tag">Data Integrity</span>
+        </div>
+      </div>
+      <div class="skill-block fade-up">
+        <div class="skill-icon">○</div>
+        <div class="skill-title">Tools & Process</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JIRA</span><span class="skill-tag">Postman</span>
+          <span class="skill-tag">SolarWinds</span><span class="skill-tag">RDP</span>
+          <span class="skill-tag">SOPs</span><span class="skill-tag">RCA Docs</span>
+          <span class="skill-tag">Incident Reports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD STAGE -->
+<section class="world" id="world">
+  <div class="world-inner">
+    <div>
+      <div class="section-label">World Stage</div>
+      <h2 class="section-title">Local roots.<br>Global reach.</h2>
+      <p class="world-text">
+        From an MIT startup's San Francisco operations to European partner engagements, from Saudi government systems to UAE enterprise environments — I've worked across cultures, time zones, and operational contexts that most candidates encounter only in theory.
+      </p>
+      <div class="flag-list">
+        <div class="flag-row">
+          <span class="fr-flag">🇦🇪</span>
+          <div class="fr-info">
+            <span class="fr-place">Dubai & UAE</span>
+            <span class="fr-context">Based · Government IT · Full-time roles</span>
+          </div>
+        </div>
+        <div class="flag-row">
+          <span class="fr-flag">🇸🇦</span>
+          <div class="fr-info">
+            <span class="fr-place">Riyadh, Saudi Arabia</span>
+            <span class="fr-context">KSA Government system remediation</span>
+          </div>
+        </div>
+        <div class="flag-row">
+          <span class="fr-flag">🇺🇸</span>
+          <div class="fr-info">
+            <span class="fr-place">San Francisco, USA</span>
+            <span class="fr-context">MIT-founded startup · US corporate culture</span>
+          </div>
+        </div>
+        <div class="flag-row">
+          <span class="fr-flag">🇬🇧</span>
+          <div class="fr-info">
+            <span class="fr-place">Oxford, United Kingdom</span>
+            <span class="fr-context">Oxford ML Summer School · OxML 2025</span>
+          </div>
+        </div>
+        <div class="flag-row">
+          <span class="fr-flag">🇩🇪</span>
+          <div class="fr-info">
+            <span class="fr-place">Germany & Europe</span>
+            <span class="fr-context">Partner exposure during Maura internship</span>
+          </div>
+        </div>
+        <div class="flag-row">
+          <span class="fr-flag">🇮🇳</span>
+          <div class="fr-info">
+            <span class="fr-place">India</span>
+            <span class="fr-context">IIIT Kottayam · B.Tech Computer Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background: var(--navy); padding: 3rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:0.5rem;">At a glance</div>
+      <div style="display: flex; flex-direction:column; gap:1px; background:rgba(255,255,255,0.05);">
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Client environments managed</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">500+</span>
+        </div>
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Error rate reduction</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">7×</span>
+        </div>
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Global programmes selected</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">3</span>
+        </div>
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Countries of work experience</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">3+</span>
+        </div>
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Languages spoken</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">4</span>
+        </div>
+        <div style="background:var(--navy2); padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--mist);">Downtime during live fixes</span>
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold-light);">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <h2 class="contact-title">Let's build<br>something <em>serious.</em></h2>
+    <p class="contact-sub">
+      Available for internship, full-time, and contract roles across the UAE. 
+      Valid UAE residency visa and driving license. Ready immediately.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:georgevjr03@gmail.com" class="contact-link">
+        ✉ georgevjr03@gmail.com
+      </a>
+      <a href="tel:+971509382514" class="contact-link">
+        ✆ +971 50 938 2514
+      </a>
+      <a href="https://linkedin.com/in/georgevarughese" class="contact-link" target="_blank">
+        ⟶ LinkedIn
+      </a>
+    </div>
+    <a href="mailto:georgevjr03@gmail.com" class="btn-primary" style="display:inline-block; cursor:none;">
+      Get In Touch
+    </a>
+    <div class="footer-line">
+      George Varughese · IT Systems Engineer · Dubai, UAE · 2026
+    </div>
+  </div>
+</section>
+
+<script>
+  // Cursor
+  const dot = document.getElementById('dot');
+  const ring = document.getElementById('ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%, -50%) scale(1.6)'; ring.style.opacity = '1'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%, -50%) scale(1)'; ring.style.opacity = '0.5'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger hero stats
+  document.querySelectorAll('.stat-float').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 600 + i * 200);
+  });
+</script>
+</body>
+</html>
